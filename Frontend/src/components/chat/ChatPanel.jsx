@@ -432,13 +432,19 @@ export default function ChatPanel({ conversationId, onBack, onRead, embedded = f
       }
     })
 
+    socket.on('conversation:deleted', ({ conversationId: deletedId } = {}) => {
+      if (!deletedId || String(deletedId) === String(conversationId)) {
+        onBack?.()
+      }
+    })
+
     socketRef.current = socket
 
     return () => {
       socket.disconnect()
       socketRef.current = null
     }
-  }, [appendMessage, conversationId, myId, onRead])
+  }, [appendMessage, conversationId, myId, onBack, onRead])
 
   useEffect(() => {
     scrollToBottom()

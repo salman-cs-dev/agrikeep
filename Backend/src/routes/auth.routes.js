@@ -11,7 +11,7 @@ router.post("/google", tryCatchMiddleware(authController.googleAuth));
 router.post("/forgot-password", tryCatchMiddleware(authController.forgotPassword));
 router.post("/verify-password-reset-otp", tryCatchMiddleware(authController.verifyPasswordResetOTP));
 router.post("/reset-password", tryCatchMiddleware(authController.resetPassword));
-router.post("/logout", verifyFarmerToken, tryCatchMiddleware(authController.logout));
+router.post("/logout", tryCatchMiddleware(authController.logout));
 router.get("/me", verifyFarmerToken, tryCatchMiddleware(authController.getMe));
 
 module.exports = router;

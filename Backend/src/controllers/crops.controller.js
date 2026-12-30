@@ -1188,6 +1188,38 @@ module.exports = {
       });
     }
 
+    const pendingPartnerships = await CropPartnership.find({
+      crop: crop._id,
+      status: "pending",
+      active: true,
+    }).lean();
+
+    if (pendingPartnerships.length) {
+      await CropPartnership.updateMany(
+        { _id: { $in: pendingPartnerships.map(item => item._id) } },
+        {
+          status: "cancelled",
+          active: false,
+          endedAt: new Date(),
+          endedBy: req.farmer.id,
+        }
+      );
+
+      for (const item of pendingPartnerships) {
+        await notifyFarmer(item.partner, {
+          title: "Crop partnership invitation cancelled",
+          message: `The partnership invitation for ${crop.name} was cancelled because the crop was deleted.`,
+          cropId: crop._id,
+          partnershipId: item._id,
+        });
+
+        emitToFarmers([item.partner], "crop:partnership:cancelled", {
+          partnershipId: item._id,
+          cropId: crop._id,
+        });
+      }
+    }
+
     await crop.deleteOne();
 
     return response.success(res, "Crop deleted successfully", 200);

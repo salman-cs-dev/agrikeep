@@ -1,5 +1,11 @@
 const multer = require("multer");
 
+const createUploadError = message => {
+    const error = new Error(message);
+    error.code = 400;
+    return error;
+};
+
 const uploadMiddleware = multer({
     storage: multer.memoryStorage(),
 
@@ -14,7 +20,7 @@ const uploadMiddleware = multer({
             return cb(null, true);
         }
 
-        cb(new Error("Only JPG, JPEG, PNG and WEBP images are allowed."));
+        cb(createUploadError("Only JPG, JPEG, PNG and WEBP images are allowed."));
     },
 });
 
@@ -30,7 +36,7 @@ const audioUploadMiddleware = multer({
             return cb(null, true);
         }
 
-        cb(new Error("Only audio files are allowed."));
+        cb(createUploadError("Only audio files are allowed."));
     },
 });
 

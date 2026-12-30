@@ -80,11 +80,13 @@ export default function MessagesPage() {
 
     const refresh = () => loadConversations()
     socket.on('conversation:new', refresh)
+    socket.on('conversation:deleted', refresh)
     socket.on('message:new', refresh)
     socket.on('message:read', refresh)
 
     return () => {
       socket.off('conversation:new', refresh)
+      socket.off('conversation:deleted', refresh)
       socket.off('message:new', refresh)
       socket.off('message:read', refresh)
       socket.disconnect()

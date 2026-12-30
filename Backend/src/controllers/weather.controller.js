@@ -27,21 +27,33 @@ module.exports = {
 
     const query = encodeURIComponent(`${city}, Pakistan`);
     const url = `${WEATHER_API_URL}?key=${apiKey}&q=${query}&aqi=no`;
-    const responseApi = await fetch(url);
-    const data = await responseApi.json();
+
+    let responseApi;
+    let data;
+
+    try {
+      responseApi = await fetch(url);
+      data = await responseApi.json();
+    } catch (error) {
+      return response.fail(res, "Failed to fetch weather data. Please try again later.", 502);
+    }
 
     if (!responseApi.ok) {
       return response.fail(res, data?.error?.message || "Failed to fetch weather", 502);
     }
 
-    const { current } = data;
+    const current = data?.current;
+
+    if (!current) {
+      return response.fail(res, "Invalid weather data received", 502);
+    }
 
     return response.success(res, "Weather fetched successfully", 200, {
       weather: {
-        temperature: Math.round(current.temp_c),
-        feelsLike: Math.round(current.feelslike_c),
-        humidity: Math.round(current.humidity),
-        windSpeedKmh: Math.round(current.wind_kph),
+        temperature: Math.round(Number(current.temp_c) || 0),
+        feelsLike: Math.round(Number(current.feelslike_c) || 0),
+        humidity: Math.round(Number(current.humidity) || 0),
+        windSpeedKmh: Math.round(Number(current.wind_kph) || 0),
       },
     });
   },

@@ -5,6 +5,7 @@ const { adsController } = require("../controllers");
 const router = Router();
 
 router.post("/", [verifyFarmerToken, uploadMiddleware.single("image")], tryCatchMiddleware(adsController.createAd));
+router.post("/pay", verifyFarmerToken, tryCatchMiddleware(adsController.payFee));
 router.get("/", verifyFarmerToken, tryCatchMiddleware(adsController.getAds));
 router.get("/my", verifyFarmerToken, tryCatchMiddleware(adsController.getMyAds));
 router.get("/:id", verifyFarmerToken, tryCatchMiddleware(adsController.getAdDetail));

@@ -41,7 +41,7 @@ module.exports = {
     let uploadedImage = null;
 
     if (req.file) {
-      const uploaded = await uploadSingleImage(req.file.buffer, "profiles");
+      const uploaded = await uploadSingleImage(req.file.buffer, "profiles", req.file.mimetype);
 
       uploadedImage = {
         url: uploaded.secure_url,

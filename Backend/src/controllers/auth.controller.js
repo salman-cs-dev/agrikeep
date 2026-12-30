@@ -28,6 +28,31 @@ const googleClient = new OAuth2Client(
 
 const MAX_SESSIONS = 3;
 
+const getJwtSecret = () => process.env.JWT_SECRET || process.env.SESSION_SECRET;
+
+const normalizeEmail = email => String(email || "").trim().toLowerCase();
+
+const getCookieOptions = () => ({
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  path: "/",
+});
+
+const signEmailVerificationToken = email => {
+  const jwtSecret = getJwtSecret();
+  if (!jwtSecret) return null;
+
+  return jwt.sign(
+    {
+      farmerEmail: email,
+      purpose: "email_verification",
+    },
+    jwtSecret,
+    { expiresIn: "1h" },
+  );
+};
+
 const createSession = async (req, farmer) => {
   req.session.farmer = {
     id: farmer._id,
@@ -66,28 +91,72 @@ module.exports = {
       return response.error(error.details.map(detail => detail.message), 400);
     }
 
-    const { name, email, password } = value;
+    const { name, password } = value;
+    const email = normalizeEmail(value.email);
 
     const existingFarmer = await Farmer.findOne({ email });
 
-    if (existingFarmer) {
+    if (existingFarmer?.is_verified) {
       return response.fail(res, "This Email already registered.", 400);
+    }
+
+    if (!getJwtSecret()) {
+      return response.fail(res, "Server authentication is not configured.", 500);
     }
 
     const hashedPassword = await hashPassword(password);
     const otp = generateOTP();
     const otpExpiry = generateOTPExpiry();
 
-    await Farmer.create({
-      name,
-      email,
-      password: hashedPassword,
-      verification_otp: otp,
-      verification_otp_expiry: otpExpiry,
-    });
-    await sendOTPEmail(email, name, otp);
+    let farmer;
+    let isNewFarmer = false;
 
-    return response.success(res, "Registration successful. OTP sent to your email.", 201);
+    if (existingFarmer) {
+      existingFarmer.name = name;
+      existingFarmer.password = hashedPassword;
+      existingFarmer.verification_otp = otp;
+      existingFarmer.verification_otp_expiry = otpExpiry;
+      await existingFarmer.save();
+      farmer = existingFarmer;
+    } else {
+      try {
+        farmer = await Farmer.create({
+          name,
+          email,
+          password: hashedPassword,
+          verification_otp: otp,
+          verification_otp_expiry: otpExpiry,
+        });
+        isNewFarmer = true;
+      } catch (createError) {
+        if (createError?.code === 11000) {
+          return response.fail(res, "This Email already registered.", 400);
+        }
+        throw createError;
+      }
+    }
+
+    try {
+      await sendOTPEmail(email, name, otp);
+    } catch (emailError) {
+      console.error("Failed to send verification OTP email:", emailError?.message || emailError);
+
+      if (isNewFarmer) {
+        await Farmer.deleteOne({ _id: farmer._id });
+      }
+
+      return response.fail(
+        res,
+        "Unable to send verification email. Please try again later.",
+        500
+      );
+    }
+
+    const token = signEmailVerificationToken(email);
+
+    return response.success(res, "Registration successful. OTP sent to your email.", 201, {
+      token,
+    });
   },
   verifyOTP: async (req, res) => {
     const { value, error } = validateVerifyOTP(req.body);
@@ -95,7 +164,36 @@ module.exports = {
       return response.error(error.details.map(detail => detail.message), 400);
     }
 
-    const { email, otp } = value;
+    const { otp, verificationToken } = value;
+    let email = value.email ? normalizeEmail(value.email) : "";
+
+    if (verificationToken) {
+      const jwtSecret = getJwtSecret();
+
+      if (!jwtSecret) {
+        return response.fail(res, "Server authentication is not configured.", 500);
+      }
+
+      let decoded;
+
+      try {
+        decoded = jwt.verify(verificationToken, jwtSecret);
+      } catch (tokenError) {
+        return response.fail(res, "Invalid or expired verification token.", 401);
+      }
+
+      if (decoded.purpose !== "email_verification" || !decoded.farmerEmail) {
+        return response.fail(res, "Invalid verification token.", 401);
+      }
+
+      const tokenEmail = normalizeEmail(decoded.farmerEmail);
+
+      if (email && email !== tokenEmail) {
+        return response.fail(res, "Verification token does not match this email.", 400);
+      }
+
+      email = tokenEmail;
+    }
 
     const farmer = await Farmer.findOne({ email, verification_otp: otp });
 
@@ -125,7 +223,8 @@ module.exports = {
       return response.error(error.details.map(detail => detail.message), 400);
     }
 
-    const { email, password } = value;
+    const { password } = value;
+    const email = normalizeEmail(value.email);
 
     const farmer = await Farmer.findOne({ email });
 
@@ -135,6 +234,14 @@ module.exports = {
 
     if (!farmer.is_verified) {
       return response.fail(res, "Please verify your email first.", 401);
+    }
+
+    if (!farmer.password) {
+      return response.fail(
+        res,
+        "This account was created with Google. Please sign in with Google or use Forgot Password to set a password.",
+        401
+      );
     }
 
     const isPasswordMatched = await comparePassword(password, farmer.password);
@@ -148,8 +255,11 @@ module.exports = {
 
     await createSession(req, farmer);
 
+    const sanitized = sanitizeFarmer(farmer);
+
     return response.success(res, "Login successful.", 200, {
-      farmer: sanitizeFarmer(farmer),
+      user: sanitized,
+      farmer: sanitized,
     });
   },
   googleAuth: async (req, res) => {
@@ -179,7 +289,7 @@ module.exports = {
     }
 
     const googleId = payload.sub;
-    const email = payload.email.toLowerCase();
+    const email = normalizeEmail(payload.email);
     const name = payload.name;
     const picture = payload.picture;
 
@@ -214,8 +324,11 @@ module.exports = {
 
     await createSession(req, farmer);
 
+    const sanitized = sanitizeFarmer(farmer);
+
     return response.success(res, "Google authentication successful.", 200, {
-      farmer: sanitizeFarmer(farmer),
+      user: sanitized,
+      farmer: sanitized,
     });
   },
   forgotPassword: async (req, res) => {
@@ -224,7 +337,7 @@ module.exports = {
       return response.error(error.details.map(detail => detail.message), 400);
     }
 
-    const { email } = value;
+    const email = normalizeEmail(value.email);
 
     const farmer = await Farmer.findOne({ email });
 
@@ -240,7 +353,16 @@ module.exports = {
 
     await farmer.save();
 
-    await sendPasswordResetOTPEmail(email, farmer.name, otp);
+    try {
+      await sendPasswordResetOTPEmail(email, farmer.name, otp);
+    } catch (emailError) {
+      console.error("Failed to send password reset OTP email:", emailError?.message || emailError);
+      return response.fail(
+        res,
+        "Unable to send password reset email. Please try again later.",
+        500
+      );
+    }
 
     return response.success(res, "Password reset OTP sent to your email.", 200);
   },
@@ -250,7 +372,14 @@ module.exports = {
       return response.error(error.details.map(detail => detail.message), 400);
     }
 
-    const { email, otp } = value;
+    const jwtSecret = getJwtSecret();
+
+    if (!jwtSecret) {
+      return response.fail(res, "Server authentication is not configured.", 500);
+    }
+
+    const { otp } = value;
+    const email = normalizeEmail(value.email);
 
     const farmer = await Farmer.findOne({ email, reset_otp: otp });
 
@@ -272,7 +401,7 @@ module.exports = {
         farmerEmail: email,
         purpose: "password_reset",
       },
-      process.env.JWT_SECRET,
+      jwtSecret,
       {
         expiresIn: "10m",
       },
@@ -292,10 +421,16 @@ module.exports = {
 
     const { resetToken, newPassword } = value;
 
+    const jwtSecret = getJwtSecret();
+
+    if (!jwtSecret) {
+      return response.fail(res, "Server authentication is not configured.", 500);
+    }
+
     let decoded;
 
     try {
-      decoded = jwt.verify(resetToken, process.env.JWT_SECRET);
+      decoded = jwt.verify(resetToken, jwtSecret);
     } catch (error) {
       return response.fail(res, "Invalid or expired reset token.", 401);
     }
@@ -304,13 +439,17 @@ module.exports = {
       return response.fail(res, "Invalid reset token.", 401);
     }
 
-    const farmer = await Farmer.findOne({ email: decoded.farmerEmail });
+    const email = normalizeEmail(decoded.farmerEmail);
+    const farmer = await Farmer.findOne({ email });
 
     if (!farmer) {
       return response.fail(res, "Farmer not found.", 404);
     }
 
     farmer.password = await hashPassword(newPassword);
+    farmer.is_verified = true;
+    farmer.verification_otp = null;
+    farmer.verification_otp_expiry = null;
     await farmer.save();
 
     if (req.sessionID) {
@@ -319,7 +458,7 @@ module.exports = {
 
     if (req.session) {
       return req.session.destroy(() => {
-        res.clearCookie("sid_farmer");
+        res.clearCookie("sid_farmer", getCookieOptions());
         return response.success(res, "Password reset successful.", 200);
       });
     }
@@ -333,12 +472,17 @@ module.exports = {
       });
     }
 
+    if (!req.session) {
+      res.clearCookie("sid_farmer", getCookieOptions());
+      return response.success(res, "Farmer logged out successfully.");
+    }
+
     req.session.destroy(err => {
       if (err) {
         return response.fail(res, "Failed to logout", 500);
       }
 
-      res.clearCookie("sid_farmer");
+      res.clearCookie("sid_farmer", getCookieOptions());
 
       return response.success(res, "Farmer logged out successfully.");
     });

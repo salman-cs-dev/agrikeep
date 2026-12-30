@@ -1,5 +1,6 @@
-const { Farmer_Ad, Farmer } = require("../models");
-const { uploadSingleImage, deleteImage } = require("../config");
+const { Farmer_Ad, Farmer, Conversation, ConversationMessage, Message } = require("../models");
+const { uploadSingleImage, deleteImage, deleteConversationMedia } = require("../config");
+const { getIO } = require("../services/socket.service");
 const { response } = require("../utils/helpers");
 const {
   validateCreateAd,
@@ -64,6 +65,38 @@ module.exports = {
     return response.success(res, "Ad created successfully.", 201, { ad });
   },
 
+  payFee: async (req, res) => {
+    const { value, error } = validatePayFee(req.body);
+    if (error) {
+      return response.fail(res, validationMessage(error), 400);
+    }
+
+    const ad = await Farmer_Ad.findOne({ _id: value.adId, farmer: req.farmer.id });
+
+    if (!ad) {
+      return response.fail(res, "Ad not found", 404);
+    }
+
+    if (ad.status !== "pending_payment") {
+      return response.fail(res, "Only ads pending payment can be activated.", 400);
+    }
+
+    const durationDays = Number(ad.durationDays);
+
+    if (!durationDays) {
+      return response.fail(res, "Ad duration is missing. Please create the ad again.", 400);
+    }
+
+    ad.fee = durationDays * AD_FEE_PER_DAY;
+    ad.feePaid = true;
+    ad.status = "active";
+    ad.expiresAt = getExpiresAt(durationDays);
+
+    await ad.save();
+
+    return response.success(res, "Ad fee paid and ad activated successfully.", 200, { ad });
+  },
+
   getAds: async (req, res) => {
     await expireAds();
 
@@ -109,15 +142,26 @@ module.exports = {
 
     const { status } = value;
 
-    const ad = await Farmer_Ad.findOneAndUpdate(
-      { _id: req.params.id, farmer: req.farmer.id },
-      { status },
-      { new: true },
-    );
+    const ad = await Farmer_Ad.findOne({ _id: req.params.id, farmer: req.farmer.id });
 
     if (!ad) {
       return response.fail(res, "Ad not found", 404);
     }
+
+    if (ad.status === "pending_payment") {
+      return response.fail(res, "Pay the ad fee before changing its status.", 400);
+    }
+
+    if (status === "active" && ad.status !== "active") {
+      return response.fail(
+        res,
+        "Expired or sold ads cannot be reactivated. Please create a new ad.",
+        400
+      );
+    }
+
+    ad.status = status;
+    await ad.save();
 
     return response.success(res, "Ad updated successfully", 200, { ad });
   },
@@ -127,6 +171,46 @@ module.exports = {
 
     if (!ad) {
       return response.fail(res, "Ad not found", 404);
+    }
+
+    const conversations = await Conversation.find({ ad: ad._id })
+      .select("_id participants")
+      .lean();
+    const conversationIds = conversations.map((conversation) => conversation._id);
+
+    let mediaUrls = [];
+
+    if (conversationIds.length) {
+      const messages = await ConversationMessage.find({
+        conversation: { $in: conversationIds }
+      })
+        .select("mediaUrls")
+        .lean();
+
+      mediaUrls = messages.flatMap((message) => message.mediaUrls || []);
+
+      await ConversationMessage.deleteMany({ conversation: { $in: conversationIds } });
+      await Conversation.deleteMany({ _id: { $in: conversationIds } });
+    }
+
+    await Message.deleteMany({ ad: ad._id }).catch(() => { });
+
+    const io = getIO();
+    if (io) {
+      conversations.forEach((conversation) => {
+        const payload = {
+          conversationId: String(conversation._id),
+          adId: String(ad._id)
+        };
+
+        conversation.participants.forEach((participantId) => {
+          io.to(String(participantId)).emit("conversation:deleted", payload);
+        });
+      });
+    }
+
+    if (mediaUrls.length) {
+      await deleteConversationMedia(mediaUrls).catch(() => { });
     }
 
     if (ad.image_public_id) {

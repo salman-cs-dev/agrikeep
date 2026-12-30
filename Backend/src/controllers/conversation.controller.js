@@ -16,6 +16,18 @@ const toMessageDTO = (message) => {
         }
         : message.sender || null;
 
+    const replyTo = message.replyTo && message.replyTo._id
+        ? {
+            id: message.replyTo._id,
+            text: message.replyTo.text,
+            type: message.replyTo.type,
+            senderId:
+                (message.replyTo.sender && message.replyTo.sender._id) ||
+                message.replyTo.sender ||
+                null
+        }
+        : null;
+
     return {
         id: message._id,
         conversationId: message.conversation,
@@ -30,7 +42,7 @@ const toMessageDTO = (message) => {
         pinned: message.pinned,
         deleted: message.deletedForEveryone,
         starredBy: (message.starredBy || []).map((id) => id.toString()),
-        replyTo: null,
+        replyTo,
         createdAt: message.createdAt
     };
 };
@@ -249,9 +261,14 @@ module.exports = {
             query.createdAt = { $lt: new Date(before) };
         }
 
+        const parsedLimit = Number(limit);
+        const messageLimit = Number.isFinite(parsedLimit) && parsedLimit > 0
+            ? Math.min(Math.floor(parsedLimit), 100)
+            : 30;
+
         const messages = await ConversationMessage.find(query)
             .sort({ createdAt: -1 })
-            .limit(limit ? Number(limit) : 30)
+            .limit(messageLimit)
             .populate("sender", "name profile_image")
             .populate({ path: "replyTo", select: "text type sender" });
 
@@ -363,7 +380,11 @@ module.exports = {
             return response.fail(res, "You are not part of this conversation", 403);
         }
 
-        const uploaded = await uploadSingleImage(req.file.buffer, "conversations/images");
+        const uploaded = await uploadSingleImage(
+            req.file.buffer,
+            "conversations/images",
+            req.file.mimetype
+        );
 
         const recipientId = conversation.participants.find(
             (p) => p.toString() !== farmerId.toString()

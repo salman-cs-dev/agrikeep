@@ -77,7 +77,19 @@ const initSocket = (server) => {
 
                 await Conversation.findByIdAndUpdate(conversationId, { lastMessage: message._id });
 
-                await message.populate({ path: "sender", select: "name profile_image" });
+                await message.populate([
+                    { path: "sender", select: "name profile_image" },
+                    { path: "replyTo", select: "text type sender" }
+                ]);
+
+                const replyToDto = message.replyTo && message.replyTo._id
+                    ? {
+                        id: message.replyTo._id,
+                        text: message.replyTo.text,
+                        type: message.replyTo.type,
+                        senderId: message.replyTo.sender || null
+                    }
+                    : null;
 
                 const dto = {
                     id: message._id,
@@ -93,10 +105,18 @@ const initSocket = (server) => {
                     mediaUrls: message.mediaUrls,
                     duration: message.duration,
                     status: message.status,
+                    replyTo: replyToDto,
                     createdAt: message.createdAt
                 };
 
-                io.to(`conversation:${conversationId}`).emit("message:new", { message: dto });
+                const recipientId = conversation.participants.find(
+                    (p) => p.toString() !== socket.userId
+                );
+
+                io.to(`conversation:${conversationId}`)
+                    .to(socket.userId)
+                    .to(String(recipientId || socket.userId))
+                    .emit("message:new", { message: dto });
 
                 if (callback) callback({ success: true, message: dto });
             } catch (error) {

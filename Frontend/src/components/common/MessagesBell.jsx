@@ -42,11 +42,13 @@ export default function MessagesBell() {
     })
 
     socket.on('conversation:new', refreshUnread)
+    socket.on('conversation:deleted', refreshUnread)
     socket.on('message:new', refreshUnread)
     socket.on('message:read', refreshUnread)
 
     return () => {
       socket.off('conversation:new', refreshUnread)
+      socket.off('conversation:deleted', refreshUnread)
       socket.off('message:new', refreshUnread)
       socket.off('message:read', refreshUnread)
       socket.disconnect()

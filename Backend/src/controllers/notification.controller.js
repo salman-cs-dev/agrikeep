@@ -3,11 +3,17 @@ const { response } = require("../utils/helpers");
 
 module.exports = {
   getNotifications: async (req, res) => {
-    const notifications = await Notification.find({
+    let query = Notification.find({
       farmerId: req.farmer.id,
-    })
-      .sort({ createdAt: -1 })
-      .lean();
+    }).sort({ createdAt: -1 });
+
+    const limit = Number(req.query.limit);
+
+    if (Number.isFinite(limit) && limit > 0) {
+      query = query.limit(Math.min(Math.floor(limit), 100));
+    }
+
+    const notifications = await query.lean();
 
     const unreadCount = await Notification.countDocuments({
       farmerId: req.farmer.id,

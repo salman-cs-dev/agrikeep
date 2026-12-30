@@ -26,9 +26,26 @@ const getLocalShopIds = async farmerId => {
   return { farmer, shopIds };
 };
 
+const parseLimit = (value, fallback, max = 1000) => {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed) || parsed < 1) return fallback;
+  return Math.min(Math.floor(parsed), max);
+};
+
 module.exports = {
   getProducts: async (req, res) => {
-    const { searchText, category, shop: shopId, sort = "createdAt", featured, crop } = filterQuery(req);
+    const {
+      searchText,
+      search,
+      category,
+      shop: shopId,
+      sort = "createdAt",
+      featured,
+      crop,
+      limit,
+    } = filterQuery(req);
+
+    const searchTerm = String(search || searchText || "").trim();
 
     const { farmer, shopIds } = await getLocalShopIds(req.farmer.id);
 
@@ -47,8 +64,14 @@ module.exports = {
       shop: { $in: shopIds },
     };
 
-    if (searchText) {
-      query.$text = { $search: searchText };
+    if (searchTerm) {
+      const regex = new RegExp(escapeRegex(searchTerm), "i");
+      query.$or = [
+        { name: regex },
+        { description: regex },
+        { tags: regex },
+        { best_for_crops: regex },
+      ];
     }
 
     if (category) {
@@ -62,7 +85,7 @@ module.exports = {
       query.shop = shopId;
     }
 
-    if (featured === "true") {
+    if (featured === "true" || featured === true) {
       query.is_featured = true;
     }
 
@@ -77,11 +100,16 @@ module.exports = {
       priceDesc: { price: -1 },
     };
 
-    const products = await Product.find(query)
+    let productsQuery = Product.find(query)
       .populate("category", "name slug")
       .populate("shop", "name slug logo city location address phone")
-      .sort(sortOptions[sort] || { createdAt: -1 })
-      .lean();
+      .sort(sortOptions[sort] || { createdAt: -1 });
+
+    if (limit !== undefined) {
+      productsQuery = productsQuery.limit(parseLimit(limit, 1000));
+    }
+
+    const products = await productsQuery.lean();
 
     return response.success(res, "Products fetched successfully", 200, {
       products: products.map(sanitizeProduct),
@@ -89,7 +117,7 @@ module.exports = {
   },
 
   getFeaturedProducts: async (req, res) => {
-    const { limit = 3 } = req.query;
+    const limit = parseLimit(req.query.limit, 3, 1000);
 
     const { farmer, shopIds } = await getLocalShopIds(req.farmer.id);
 
@@ -101,11 +129,15 @@ module.exports = {
       return response.success(res, "Featured products fetched successfully", 200, { products: [] });
     }
 
-    const products = await Product.find({ is_active: true, shop: { $in: shopIds } })
+    const products = await Product.find({
+      is_active: true,
+      is_featured: true,
+      shop: { $in: shopIds },
+    })
       .populate("category", "name slug")
       .populate("shop", "name slug logo city location address phone")
       .sort({ createdAt: -1 })
-      .limit(Number(limit))
+      .limit(limit)
       .lean();
 
     return response.success(res, "Featured products fetched successfully", 200, {
@@ -165,8 +197,8 @@ module.exports = {
       query.$text = { $search: searchText };
     }
 
-    if (city && !shopIds.length) {
-      return response.success(res, "Shops fetched successfully", 200, { shops: [] });
+    if (city) {
+      query.$or = getLocationMatcher(city).$or;
     }
 
     const shops = await Shop.find(query).sort({ createdAt: -1 }).lean();

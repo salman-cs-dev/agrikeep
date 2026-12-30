@@ -5,8 +5,7 @@ const cropPartnershipSchema = new mongoose.Schema(
         crop: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "Crop",
-            required: true,
-            index: true
+            required: true
         },
         owner: {
             type: mongoose.Schema.Types.ObjectId,

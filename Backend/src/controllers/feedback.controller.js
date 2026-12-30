@@ -14,13 +14,12 @@ module.exports = {
       return response.fail(res, "An image of the issue is required", 400);
     }
 
-    const uploaded = await uploadSingleImage(req.file.buffer, "feedback");
-    const image = { url: uploaded.secure_url, public_id: uploaded.public_id };
+    const uploaded = await uploadSingleImage(req.file.buffer, "feedback", req.file.mimetype);
 
     const { name, phone, email, subject, description } = value;
 
     const feedback = await Feedback.create({
-      farmerId: req.farmer.id,
+      farmer: req.farmer.id,
       name,
       phone,
       email,
