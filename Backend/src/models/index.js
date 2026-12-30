@@ -1,0 +1,21 @@
+module.exports = {
+  Cart: require("./Cart"),
+  Conversation: require("./Conversation"),
+  ConversationMessage: require("./ConversationMessage"),
+  Farmer_Ad: require("./Ad"),
+  Animal: require("./Animal"),
+  Category: require("./Category"),
+  Crop: require("./Crop"),
+  CropPartnership: require("./CropPartnership"),
+  Farmer: require("./Farmer"),
+  FarmerSession: require("./FarmerSession"),
+  Feedback: require("./Feedback"),
+  HisabPerson: require("./HisabPerson"),
+  HisabType: require("./HisabType"),
+  MandiRate: require("./MandiRate"),
+  Message: require("./Message"),
+  Notification: require("./Notification"),
+  Order: require("./Order"),
+  Product: require("./Product"),
+  Shop: require("./Shop")
+};

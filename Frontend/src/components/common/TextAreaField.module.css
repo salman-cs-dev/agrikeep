@@ -1,0 +1,49 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-align: start;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--field-label-color, var(--color-on-dark));
+}
+
+.textarea {
+  border: 1.5px solid #d8ddd3;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  background: #ffffff;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--color-text);
+  resize: vertical;
+  min-height: 120px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+}
+
+.hasError {
+  border-color: #d64545;
+}
+
+.error {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ff8a80;
+}
+
+.hint {
+  margin: 0;
+  align-self: flex-end;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}

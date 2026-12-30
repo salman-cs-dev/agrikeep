@@ -1,0 +1,178 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 20px;
+  background: #fffdf7;
+  border: 1px solid rgba(230, 160, 0, 0.28);
+  box-shadow: 0 10px 30px -22px rgba(0, 0, 0, 0.35);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.headerIcon {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(230, 160, 0, 0.16);
+  color: #8a5b00;
+}
+
+.title {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.status,
+.error {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.error {
+  color: #c62828;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.columnTitle {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.requestCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid var(--color-card-border);
+}
+
+.cropLine {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cropIcon {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(46, 125, 50, 0.1);
+  color: var(--color-primary-dark);
+}
+
+.cropInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.cropName {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.cropMeta {
+  margin: 0.1rem 0 0;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}
+
+.shareBadge {
+  flex-shrink: 0;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(46, 125, 50, 0.1);
+  color: var(--color-primary-dark);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.peopleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.personInfo {
+  min-width: 0;
+}
+
+.personName {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.personMeta {
+  margin: 0.1rem 0 0;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.actions > * {
+  flex: 1;
+}
+
+.actions :global(button) {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+@media (min-width: 760px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

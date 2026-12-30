@@ -1,0 +1,319 @@
+.page {
+  flex: 1;
+  background-color: #ffffff;
+  padding: 1.25rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.addButton {
+  flex-shrink: 0;
+}
+
+.settleButton {
+  flex-shrink: 0;
+}
+
+.actionsGroup {
+  flex-shrink: 0;
+  display: flex;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+[dir='rtl'] .actionsGroup {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media (max-width: 480px) {
+  .actionsGroup {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .actionsGroup > * {
+    flex: 1;
+    justify-content: center;
+  }
+
+  [dir='rtl'] .actionsGroup {
+    margin-right: 0;
+  }
+}
+
+.backButton {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(27, 31, 26, 0.06);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.backButton:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.headerIcon {
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  color: var(--color-primary-dark);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  flex: 1;
+  min-width: 0;
+}
+
+.headerActions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.iconButton {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: none;
+  background: rgba(27, 31, 26, 0.06);
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.iconButton:hover {
+  background: rgba(27, 31, 26, 0.12);
+  color: var(--color-text);
+}
+
+.iconButtonDanger:hover {
+  background: rgba(198, 40, 40, 0.12);
+  color: #c62828;
+}
+
+.statsCard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.statLabel {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.statValue {
+  font-size: 1.05rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.statValueDue {
+  color: #c62828;
+}
+
+.tableCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 20px;
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text);
+}
+
+.cycleCard {
+  padding: 1rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(76, 175, 80, 0.08);
+  border: 1px solid rgba(76, 175, 80, 0.25);
+}
+
+.cycleTitle {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.cycleSubtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.cycleHistoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cycleHistoryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: rgba(27, 31, 26, 0.04);
+}
+
+.cycleHistoryRange {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.cycleHistoryTotals {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.cycleHistoryAction {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cycleHistoryDue {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.cycleHistoryDueOutstanding {
+  color: #c62828;
+}
+
+.cycleHistoryButton {
+  border: 1px solid rgba(198, 40, 40, 0.3);
+  background: rgba(198, 40, 40, 0.08);
+  color: #c62828;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cycleHistoryButton:hover {
+  background: rgba(198, 40, 40, 0.14);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.table th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-divider);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--color-divider);
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.table th:not(:first-child),
+.table td:not(:first-child) {
+  text-align: right;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tfoot td {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-card-border);
+  border-bottom: none;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+}
+
+.notFound {
+  margin: 2rem 0 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: 2rem 1.5rem;
+  }
+}

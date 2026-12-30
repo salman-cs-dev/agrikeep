@@ -1,0 +1,93 @@
+:root {
+  --color-primary: #4caf50;
+  --color-primary-dark: #2e7d32;
+  --color-on-primary: #ffffff;
+  --color-bg: #faf9f6;
+  --color-text: #1b1f1a;
+  --color-text-muted: #5b6660;
+  --color-focus-ring: #2e7d32;
+  --color-primary-light: #8fd982;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: rgba(255, 255, 255, 0.78);
+
+  --color-card-bg: #ffffff;
+  --color-card-border: rgba(27, 31, 26, 0.08);
+  --color-divider: rgba(27, 31, 26, 0.08);
+  --color-icon-bg: rgba(76, 175, 80, 0.12);
+  --shadow-card: 0 2px 8px rgba(27, 31, 26, 0.05), 0 8px 20px rgba(27, 31, 26, 0.06);
+
+  --font-latin: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-urdu: 'Noto Sans Urdu', 'Segoe UI', system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-latin);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang='ur'] body {
+  font-family: var(--font-urdu);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* Keep pill buttons/badges laid out logically instead of mirroring icon-less text in RTL */
+[dir='rtl'] {
+  text-align: right;
+}
+
+/* Print-only content (e.g. a sale receipt) stays hidden on screen and is
+   the only thing shown when window.print() runs. */
+.print-only {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .print-only,
+  .print-only * {
+    visibility: visible;
+  }
+
+  .print-only {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+}

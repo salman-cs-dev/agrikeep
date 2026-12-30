@@ -1,0 +1,277 @@
+.page {
+  height: 100svh;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(27, 31, 26, 0.1);
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.backBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  border: none;
+  background: #f2f4ef;
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 1rem;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.headerInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.avatar {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: #e7f4ec;
+  color: #106546;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid rgba(16, 101, 70, 0.2);
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatarIcon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.headerSub {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.adLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.adLink span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adLink:hover {
+  text-decoration: underline;
+}
+
+.adThumb {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--color-text-muted);
+  gap: 0.6rem;
+}
+
+.empty svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.empty p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.messageWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.mineWrap {
+  align-items: flex-end;
+}
+
+.theirsWrap {
+  align-items: flex-start;
+}
+
+.bubble {
+  max-width: 75%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.mine {
+  align-self: flex-end;
+  background: #106546;
+  color: #fff;
+  border-bottom-right-radius: 2px;
+}
+
+.theirs {
+  align-self: flex-start;
+  background: #f2f4ef;
+  color: var(--color-text);
+  border-bottom-left-radius: 2px;
+}
+
+.senderName {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.time {
+  font-size: 0.65rem;
+  color: var(--color-text-muted);
+  margin: 0.15rem 0 0;
+}
+
+.mineWrap .time {
+  align-self: flex-end;
+}
+
+.theirsWrap .time {
+  align-self: flex-start;
+}
+
+.form {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid rgba(27, 31, 26, 0.1);
+  background: #fff;
+}
+
+.input {
+  flex: 1;
+  min-height: 2.6rem;
+  border: 1px solid rgba(27, 31, 26, 0.15);
+  border-radius: 10px;
+  padding: 0 1rem;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: #fff;
+}
+
+.input:disabled {
+  background: #f2f4ef;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.skeleton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.errorIcon {
+  width: 64px;
+  height: 64px;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+.errorTitle {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.errorText {
+  margin: 0 0 1.5rem;
+  color: var(--color-text-muted);
+}

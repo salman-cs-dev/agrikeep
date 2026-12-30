@@ -1,0 +1,31 @@
+.emailNotice {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-on-dark-muted);
+  text-align: center;
+}
+
+.changeEmail {
+  border: none;
+  background: none;
+  padding: 0;
+  margin-inline-start: 0.35rem;
+  color: var(--color-primary-light);
+  font-weight: 700;
+  font-size: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.resend {
+  align-self: center;
+  border: none;
+  background: none;
+  color: var(--color-primary-light);
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}

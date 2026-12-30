@@ -1,0 +1,1358 @@
+{
+  "common": {
+    "appName": "AgriKeep",
+    "language": "Language",
+    "languageEnglish": "English",
+    "languageUrdu": "Urdu",
+    "backToHome": "Back to home",
+    "back": "Back",
+    "sustainabilityBadge": "Ensuring Sustainable Farming",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "or": "or",
+    "cancel": "Cancel",
+    "retry": "Retry",
+    "loading": "Please wait...",
+    "footer": "© {{year}} AgriKeep. All rights reserved.",
+    "currency": "Rs.",
+    "calculator": {
+      "openLabel": "Open calculator",
+      "closeLabel": "Close calculator",
+      "title": "Calculator"
+    },
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    }
+  },
+  "notifications": {
+    "bellAriaLabel": "Notifications",
+    "dropdownLabel": "Notification panel",
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "loading": "Loading notifications...",
+    "empty": "No notifications yet",
+    "unreadCount": "{{count}} unread notification(s)",
+    "markRead": "Mark as read",
+    "dismiss": "Dismiss",
+    "footerText": "View all notifications in settings",
+    "markReadAria": "Mark notification as read",
+    "dismissAria": "Dismiss notification"
+  },
+  "getStarted": {
+    "title": "Get Started with AgriKeep",
+    "descriptionPrimary": "Assist farmers in various aspects of agricultural management",
+    "descriptionSecondary": "helping them streamline their operations",
+    "login": "Log In",
+    "signup": "Sign Up",
+    "createAccount": "Create Your Free Account",
+    "alreadyHaveAccount": "Already have an account?",
+    "heroImageAlt": "Aerial view of a tractor spraying a green crop field"
+  },
+  "landing": {
+    "title": "AgriKeep - Transform Your Farming Operations",
+    "description": "Assist farmers in various aspects of agricultural management, helping them streamline operations and maximize crop yield.",
+    "nav": {
+      "home": "Home",
+      "features": "Features",
+      "pricing": "Pricing",
+      "blogs": "Blogs",
+      "contact": "Contact Us"
+    },
+    "header": {
+      "login": "Log In",
+      "signup": "Sign Up",
+      "dashboard": "Dashboard"
+    },
+    "hero": {
+      "title": "Transform Your Farming Operations with AgriKeep",
+      "description": "Assist farmers in various aspects of agricultural management, helping them streamline operations and maximize crop yield.",
+      "imageAlt": "Modern agricultural technology and farming equipment in a lush green field",
+      "ctaPrimary": "Create Your Free Account",
+      "ctaSecondary": "Learn More",
+      "trust1": "No credit card required",
+      "trust2": "14-day free trial",
+      "trust3": "Cancel anytime",
+      "stat1Label": "Active Farmers",
+      "stat2Label": "Satisfaction Rate",
+      "stat3Label": "Yield Increase"
+    },
+    "features": {
+      "sectionTitle": "Powerful Features for Modern Farming",
+      "sectionDescription": "Everything you need to manage your farm efficiently, from crop planning to harvest analytics.",
+      "cropManagement": {
+        "title": "Crop & Field Management",
+        "desc": "Track every aspect of your crops from planting to harvest. Monitor growth stages, field conditions, and activities across all your fields in one centralized dashboard.",
+        "imageAlt": "Crop management dashboard showing field maps and growth tracking",
+        "benefits": [
+          "Multi-field crop tracking",
+          "Growth stage monitoring",
+          "Activity logging & scheduling",
+          "Field boundary mapping"
+        ]
+      },
+      "analytics": {
+        "title": "Analytics & Yield Insights",
+        "desc": "Make data-driven decisions with real-time analytics. Weather forecasts, soil health monitoring, and AI-powered yield predictions help you optimize every season.",
+        "imageAlt": "Analytics dashboard with charts and yield predictions",
+        "benefits": [
+          "Weather & soil integration",
+          "AI yield forecasting",
+          "Historical trend analysis",
+          "Custom reporting"
+        ]
+      },
+      "inventory": {
+        "title": "Inventory & Expense Tracking",
+        "desc": "Manage seeds, fertilizers, equipment, and labor costs effortlessly. Track inventory levels, automate purchase orders, and maintain detailed expense records for better profitability.",
+        "imageAlt": "Inventory management interface with expense tracking",
+        "benefits": [
+          "Seed & fertilizer inventory",
+          "Equipment maintenance logs",
+          "Labor & expense tracking",
+          "Budget vs actual reports"
+        ]
+      }
+    },
+    "whyChoose": {
+      "sectionTitle": "Why Choose AgriKeep?",
+      "sectionDescription": "Built by farmers, for farmers. Our platform is designed to solve real agricultural challenges.",
+      "easyToUse": {
+        "title": "Easy to Use",
+        "desc": "Simple, intuitive interface designed specifically for farmers — no technical expertise required."
+      },
+      "bilingual": {
+        "title": "Bilingual Support",
+        "desc": "Native support for English and Urdu, making farm management accessible to everyone."
+      },
+      "realTime": {
+        "title": "Real-time Data",
+        "desc": "Accurate, up-to-date insights for better farm decisions — weather, soil, and market data at your fingertips."
+      },
+      "sustainable": {
+        "title": "Sustainable Practices",
+        "desc": "Focused on eco-friendly yield optimization, helping you farm sustainably while maximizing profits."
+      }
+    },
+    "pricing": {
+      "sectionTitle": "Simple, Transparent Pricing",
+      "sectionDescription": "Choose the plan that fits your farm. No hidden fees. Cancel anytime.",
+      "currency": "Rs.",
+      "period": {
+        "month": "month"
+      },
+      "recommendedBadge": "Recommended",
+      "starter": {
+        "name": "Starter",
+        "feature1": "Up to 5 fields",
+        "feature2": "Basic crop tracking",
+        "feature3": "Weather alerts",
+        "feature4": "Email support",
+        "cta": "Start Free"
+      },
+      "pro": {
+        "name": "Pro Farmer",
+        "feature1": "Unlimited fields & crops",
+        "feature2": "Advanced analytics & yield predictions",
+        "feature3": "Inventory & expense management",
+        "feature4": "Multi-language support (EN/UR)",
+        "feature5": "Priority support",
+        "feature6": "API access",
+        "cta": "Get Started"
+      },
+      "enterprise": {
+        "name": "Agri-Business",
+        "feature1": "Everything in Pro",
+        "feature2": "Multi-farm management",
+        "feature3": "Team collaboration & roles",
+        "feature4": "Custom integrations",
+        "feature5": "Dedicated account manager",
+        "feature6": "SLA guarantee",
+        "feature7": "On-premise deployment option",
+        "cta": "Contact Sales"
+      }
+    },
+    "cta": {
+      "title": "Ready to Transform Your Farm?",
+      "description": "Join thousands of farmers already using AgriKeep to maximize their yields and streamline operations.",
+      "button": "Start Free Trial"
+    },
+    "footer": {
+      "navigation": {
+        "title": "Navigation",
+        "about": "About Us",
+        "pricing": "Pricing",
+        "features": "Features",
+        "howItWorks": "How It Works",
+        "blog": "Blog"
+      },
+      "features": {
+        "title": "Features",
+        "farmManagement": "Farm Management",
+        "yieldAnalytics": "Yield Analytics",
+        "aiPestDetection": "AI Pest Detection",
+        "expenseTracking": "Expense Tracking",
+        "weatherReports": "Weather Reports"
+      },
+      "about": {
+        "title": "About AgriKeep",
+        "privacy": "Privacy Policy",
+        "terms": "Terms & Conditions",
+        "contact": "Contact Us"
+      },
+      "contact": {
+        "title": "Contact Us"
+      },
+      "follow": {
+        "title": "Follow Us",
+        "youtube": "YouTube",
+        "facebook": "Facebook",
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram"
+      }
+    }
+  },
+  "auth": {
+    "continueWithGoogle": "Continue with Google",
+    "googleFailed": "Google sign-in failed. Please try again.",
+    "googleNotConfigured": "Google sign-in is not configured yet.",
+    "login": {
+      "title": "Welcome Back to AgriKeep",
+      "subtitle": "Access your farm management tools.",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "forgotPassword": "Forgot password?",
+      "submit": "Log In",
+      "noAccount": "Don't have an account?",
+      "signupLink": "Sign Up",
+      "successToast": "Logged in successfully!"
+    },
+    "signup": {
+      "title": "Create Your AgriKeep Account",
+      "subtitle": "Join AgriKeep and manage your farm with ease.",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "Enter your full name",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Create a password",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter your password",
+      "submit": "Sign Up",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Log In",
+      "verifySubtitle": "Enter the 6-digit code we sent to {{email}}",
+      "verifySubmit": "Verify Email"
+    },
+    "forgotPassword": {
+      "title": "Reset Your Password",
+      "step1Subtitle": "Enter your email address and we'll send you a one-time code.",
+      "step2Subtitle": "Enter the 6-digit code we sent to {{email}}",
+      "step3Subtitle": "Choose a new password for your account.",
+      "emailLabel": "Email Address",
+      "sendOtp": "Send OTP",
+      "otpLabel": "6-Digit Code",
+      "emailPlaceholder": "you@example.com",
+      "otpPlaceholder": "000000",
+      "verifyOtp": "Verify Code",
+      "changeEmail": "Change email",
+      "resendOtp": "Resend code",
+      "otpResentNotice": "Code sent again",
+      "newPasswordLabel": "New Password",
+      "newPasswordPlaceholder": "Enter your new password",
+      "confirmNewPasswordLabel": "Confirm New Password",
+      "confirmNewPasswordPlaceholder": "Re-enter your new password",
+      "resetPassword": "Reset Password",
+      "successTitle": "Password Reset Successful",
+      "successSubtitle": "You can now log in with your new password.",
+      "backToLogin": "Back to Log In"
+    }
+  },
+  "nav": {
+    "label": "Main navigation",
+    "brandAlt": "AgriKeep home",
+    "home": "Home",
+    "crops": "Crops",
+    "calculator": "Daily Hisab",
+    "manageAnimals": "Manage Animals",
+    "products": "Products",
+    "ads": "Buy/Sell Ads"
+  },
+  "home": {
+    "title": "Home",
+    "description": "Your farm overview at a glance.",
+    "hero": {
+      "greeting": "Hi, {{name}}",
+      "fallbackName": "Farmer",
+      "settings": "Settings",
+      "day": "Day",
+      "night": "Night",
+      "addLocation": "Add location"
+    },
+    "locationModal": {
+      "title": "Set your location",
+      "close": "Close",
+      "useCurrent": "Use my current location",
+      "permissionDenied": "Location access was denied. Please select your city manually.",
+      "autoDetectError": "Couldn't detect your location. Please select your city manually.",
+      "manualRequired": "Please select a city",
+      "manualLabel": "Or select your city",
+      "selectPlaceholder": "Select your city",
+      "save": "Save"
+    },
+    "tips": {
+      "title": "Farming Tips",
+      "highHumidity": "High humidity — watch closely for fungal diseases like blight and rust.",
+      "lowHumidity": "Low humidity — increase watering frequency to keep the soil moist.",
+      "moderateHumidity": "Humidity levels are ideal for healthy crop growth today.",
+      "calmWind": "Calm winds — a good day for spraying pesticide or fertilizer.",
+      "windySpray": "Windy conditions — avoid spraying today to prevent drift.",
+      "highTemp": "High temperature — irrigate early morning or evening to reduce water loss.",
+      "coldRisk": "Low temperature — protect sensitive seedlings from possible frost.",
+      "normalIrrigation": "Mild weather — stick to your regular irrigation schedule."
+    },
+    "resources": {
+      "title": "Farming Resources",
+      "subtitle": "Helpful external sites related to farming.",
+      "opensInNewTab": "opens in a new tab"
+    }
+  },
+  "mandi": {
+    "title": "Live Mandi Rate ({{unit}})",
+    "live": "Live",
+    "currency": "Rs.",
+    "searchPlaceholder": "Search for crop...",
+    "perUnit": "/ {{unit}}",
+    "lastUpdated": "Last updated {{minutes}} mins ago",
+    "lastUpdatedOn": "Last updated {{date}}",
+    "viewAll": "View all crops rates",
+    "cityCount_one": "{{count}} city",
+    "cityCount_other": "{{count}} cities",
+    "notAvailable": "Mandi rates aren't available yet. Check back soon.",
+    "noResults": "No crops match your search",
+    "crops": {
+      "wheat": {
+        "name": "Wheat",
+        "localName": "Gandum"
+      },
+      "cotton": {
+        "name": "Cotton",
+        "localName": "Phutti"
+      },
+      "basmatiRice": {
+        "name": "Basmati Rice",
+        "localName": "Super"
+      },
+      "riceIrri": {
+        "name": "IRRI Rice",
+        "localName": "IRRI Chawal"
+      },
+      "maize": {
+        "name": "Maize",
+        "localName": "Makai"
+      },
+      "sugarcane": {
+        "name": "Sugarcane",
+        "localName": "Ganna"
+      },
+      "potato": {
+        "name": "Potato",
+        "localName": "Aloo"
+      },
+      "onion": {
+        "name": "Onion",
+        "localName": "Pyaz"
+      },
+      "tomato": {
+        "name": "Tomato",
+        "localName": "Tamatar"
+      },
+      "gram": {
+        "name": "Gram",
+        "localName": "Chana"
+      },
+      "mustard": {
+        "name": "Mustard",
+        "localName": "Sarson"
+      },
+      "sunflower": {
+        "name": "Sunflower",
+        "localName": "Soorajmukhi"
+      }
+    }
+  },
+  "cropsRates": {
+    "title": "All Crops Rates",
+    "description": "Latest mandi rates for popular crops with city-wise prices.",
+    "searchPlaceholder": "Search for crop...",
+    "city": "City",
+    "allCities": "All cities",
+    "allMarkets": "All markets",
+    "overall": "Overall",
+    "lastUpdated": "Updated {{date}}",
+    "source": "Source: {{source}}",
+    "empty": "No rates match your filters",
+    "emptyHint": "Try a different crop name or city."
+  },
+  "validation": {
+    "nameRequired": "Full name is required",
+    "nameMin": "Enter your full name",
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email address",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least 6 characters",
+    "passwordMinSignup": "Password must be at least 8 characters",
+    "confirmPasswordRequired": "Please confirm your password",
+    "passwordsMustMatch": "Passwords do not match",
+    "otpRequired": "Code is required",
+    "otpLength": "Enter the 6-digit code",
+    "phoneRequired": "Mobile number is required",
+    "phoneInvalid": "Enter a valid mobile number (e.g. 03XXXXXXXXX)",
+    "subjectRequired": "Query subject is required",
+    "subjectMax": "Subject must be under 150 characters",
+    "descriptionRequired": "Query description is required",
+    "descriptionMaxWords": "Description must be {{max}} words or fewer"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Manage your profile, security, and app preferences.",
+    "profile": {
+      "heading": "Profile",
+      "changePhoto": "Change photo",
+      "emailLabel": "Email Address",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "Enter your full name",
+      "phoneLabel": "Mobile Number",
+      "phonePlaceholder": "03XXXXXXXXX",
+      "addressLabel": "Address",
+      "addressPlaceholder": "Select your city",
+      "save": "Save Changes",
+      "success": "Profile updated successfully",
+      "imageTooLarge": "Image must be smaller than 2MB",
+      "imageInvalidType": "Only JPG, PNG, or WEBP images are allowed"
+    },
+    "toast": {
+      "submitted": "Feedback submitted successfully!"
+    },
+    "password": {
+      "heading": "Change Password",
+      "currentLabel": "Current Password",
+      "currentPlaceholder": "Enter your current password",
+      "newLabel": "New Password",
+      "newPlaceholder": "Enter a new password",
+      "confirmLabel": "Confirm New Password",
+      "confirmPlaceholder": "Re-enter your new password",
+      "save": "Update Password",
+      "success": "Password updated successfully"
+    },
+    "language": {
+      "heading": "Language",
+      "description": "Choose the language you'd like to use across AgriKeep."
+    },
+    "notifications": {
+      "heading": "Notifications",
+      "description": "Notification preferences are coming soon."
+    },
+    "about": {
+      "heading": "About",
+      "description": "AgriKeep helps farmers manage crops, expenses, and more, all in one place.",
+      "version": "Version {{version}}"
+    },
+    "nav": {
+      "label": "Settings navigation",
+      "general": "General",
+      "profileAccount": "Profile & Account",
+      "notifications": "Notifications",
+      "security": "Security",
+      "about": "About"
+    },
+    "logout": {
+      "label": "Log Out",
+      "confirm": "Are you sure you want to log out?"
+    }
+  },
+  "crops": {
+    "page": {
+      "title": "My Crop Management",
+      "description": "Track your active crops, expenses, and sales.",
+      "addCrop": "Add Crop",
+      "activeCrops": "Active Crops ({{count}})",
+      "totalExpensesLabel": "Total Expenses",
+      "searchPlaceholder": "Search crops...",
+      "noResults": "No crops match your search"
+    },
+    "toast": {
+      "created": "Crop added successfully!"
+    },
+    "empty": {
+      "title": "No Crops Found",
+      "description": "You haven't added any crops yet. Add your first crop to start tracking."
+    },
+    "card": {
+      "label": "Crop Card:",
+      "lastActivityLabel": "Last Activity:",
+      "locationLabel": "Location:",
+      "daysAgo": "{{days}} days ago",
+      "totalExpenses": "Total Expenses",
+      "viewDetails": "View Details",
+      "editLabel": "Edit crop",
+      "deleteLabel": "Delete crop",
+      "sharedLabel": "Shared Crop:",
+      "shared": "Shared with you"
+    },
+    "partnership": {
+      "title": "Crop Partnership",
+      "active": "Active",
+      "pending": "Pending",
+      "notShared": "Not shared",
+      "farmer": "Farmer",
+      "ownerShare": "Owner Share",
+      "partnerShare": "Partner Share",
+      "partnerReadOnly": "You are a partner on this crop and can view the shared details read-only.",
+      "ownerNote": "Only you can edit this crop, add expenses or sales, and delete records.",
+      "leave": "Leave Partnership",
+      "remove": "Remove Partner",
+      "pendingHint": "Partnership invitation awaiting response",
+      "cancelInvite": "Cancel Invitation",
+      "inviteDescription": "Invite another registered farmer to share this crop's details and expenses.",
+      "addPartner": "Add Crop Partner",
+      "unavailable": "Partnership information is not available.",
+      "cropFallback": "Crop",
+      "inviteSent": "Partnership invitation sent",
+      "inviteCancelled": "Partnership invitation cancelled",
+      "removedToast": "Partner removed successfully",
+      "leftToast": "You left the partnership",
+      "removeTitle": "Remove Partner?",
+      "removeMessage": "{{name}} will lose access to this crop. This cannot be undone.",
+      "leaveTitle": "Leave Partnership?",
+      "leaveMessage": "You will lose access to \"{{name}}\". This cannot be undone.",
+      "removeConfirm": "Remove Partner",
+      "leaveConfirm": "Leave Partnership",
+      "ownerShort": "Owner",
+      "partnerShort": "Partner"
+    },
+    "partnerModal": {
+      "title": "Add Crop Partner",
+      "subtitle": "Find a registered farmer to partner on {{name}}.",
+      "emailLabel": "Farmer Email",
+      "emailPlaceholder": "farmer@example.com",
+      "emailRequired": "Please enter the farmer's email",
+      "searchFirst": "Search and select a farmer first",
+      "shareInvalid": "Share must be between 0.01% and 99.99%",
+      "search": "Search",
+      "found": "Found",
+      "shareLabel": "Partner Share (%)",
+      "ownerShare": "Owner Share",
+      "partnerShare": "Partner Share",
+      "submit": "Send Invitation"
+    },
+    "partnershipRequests": {
+      "title": "Partnership Requests",
+      "loading": "Loading requests...",
+      "incoming": "Incoming",
+      "outgoing": "Outgoing",
+      "incomingFrom": "From {{name}}",
+      "outgoingTo": "To {{name}}",
+      "accept": "Accept",
+      "reject": "Reject",
+      "cancel": "Cancel",
+      "acceptedToast": "Partnership accepted",
+      "rejectedToast": "Partnership rejected",
+      "cancelledToast": "Partnership invitation cancelled"
+    },
+    "editModal": {
+      "title": "Edit Crop",
+      "submit": "Save Changes"
+    },
+    "deleteModal": {
+      "title": "Delete Crop?",
+      "message": "This will permanently delete \"{{name}}\" and all its recorded expenses. This cannot be undone.",
+      "confirm": "Delete Crop"
+    },
+    "detail": {
+      "pageTitle": "{{name}} Crop",
+      "backToCrops": "Back to Crops",
+      "notFound": "Crop not found.",
+      "notFoundDescription": "This crop doesn't exist or may have been removed.",
+      "totalExpenses": "Total Expenses ({{name}})",
+      "ofBudget": "{{percent}}% of budget",
+      "recentExpenses": "Recent Expenses",
+      "salesTitle": "Crop Sales",
+      "salesEmpty": "No sales recorded yet. Sell this crop to generate a receipt.",
+      "navDashboard": "Dashboard",
+      "navPartner": "Add Crop Partner",
+      "navExpenses": "View All Expenses",
+      "navSales": "Sell Crop",
+      "navigationLabel": "Crop navigation",
+      "openNavigation": "Open navigation",
+      "closeNavigation": "Close navigation",
+      "dashboardDescription": "A quick overview of this crop's expenses, partner, and pending payments.",
+      "summaryTotalExpenses": "Total Expenses",
+      "summaryCropPartner": "Crop Partner",
+      "summaryPendingPayments": "Pending Sale Payments",
+      "noBudget": "No budget set",
+      "noPartner": "No partner linked",
+      "partnerPending": "Partnership invitation pending",
+      "partnerShareHint": "{{percent}}% partner share",
+      "unpaidSales_one": "{{count}} sale with balance",
+      "unpaidSales_other": "{{count}} sales with balance",
+      "noPendingPayments": "No pending payments",
+      "expenseCategories": "Expense Categories",
+      "viewAll": "View all",
+      "expensesEmpty": "No expenses recorded yet.",
+      "allExpenses": "All Crop Expenses",
+      "expensesDescription": "Every expense recorded for this crop.",
+      "partnerDescription": "Manage who shares this crop's records and expenses.",
+      "salesDescription": "Record sales, payments, and print receipts."
+    },
+    "expenseModal": {
+      "addButton": "Add Expense",
+      "title": "Add Expense",
+      "dateLabel": "Date",
+      "categoryLabel": "Category",
+      "amountLabel": "Amount (Rs.)",
+      "amountPlaceholder": "e.g. 2000",
+      "amountRequired": "Please enter an amount",
+      "submit": "Add Expense"
+    },
+    "modal": {
+      "title": "Add Crop",
+      "sectionLabel": "Crop Details",
+      "nameLabel": "Crop Name",
+      "namePlaceholder": "Select a crop",
+      "nameRequired": "Please select a crop",
+      "locationLabel": "Location / Field Block",
+      "locationPlaceholder": "e.g. Field Block A",
+      "locationRequired": "Location is required",
+      "budgetLabel": "Budget (Rs.) — optional",
+      "budgetPlaceholder": "e.g. 50000",
+      "addedActivity": "Added",
+      "submit": "Add Crop"
+    },
+    "saleModal": {
+      "addButton": "Sell Crop",
+      "title": "Sell {{name}}",
+      "buyerSectionLabel": "Buyer Details",
+      "buyerNameLabel": "Buyer Name",
+      "buyerNamePlaceholder": "e.g. Ahmed Khan",
+      "buyerNameRequired": "Buyer name is required",
+      "buyerMobileLabel": "Buyer Mobile No.",
+      "buyerMobilePlaceholder": "e.g. 03001234567",
+      "buyerMobileRequired": "Buyer mobile number is required",
+      "buyerShopNameLabel": "Buyer Shop Name",
+      "buyerShopNamePlaceholder": "e.g. Khan Grain Traders",
+      "buyerShopNameRequired": "Buyer shop name is required",
+      "saleSectionLabel": "Sale Details",
+      "fillPerBagLabel": "Fill per Bag (kg)",
+      "fillPerBagPlaceholder": "e.g. 50",
+      "fillPerBagRequired": "Fill per bag is required",
+      "totalBagsLabel": "Total Bags",
+      "totalBagsPlaceholder": "e.g. 70",
+      "totalBagsRequired": "Total bags is required",
+      "rateLabel": "Rate per 40kg (Rs.)",
+      "ratePlaceholder": "e.g. 4350",
+      "rateRequired": "Rate per 40kg is required",
+      "totalWeightLabel": "Total Weight",
+      "totalAmountLabel": "Total Amount",
+      "submit": "Save Sale",
+      "paymentTitle": "Record Payment — {{name}}",
+      "paymentRemainingLabel": "Payment Left",
+      "paymentAmountLabel": "Amount Received (Rs.)",
+      "paymentAmountPlaceholder": "e.g. 3000",
+      "paymentAmountRequired": "Please enter a payment amount",
+      "paymentAmountTooHigh": "Amount cannot be more than what's left to pay",
+      "paymentSubmit": "Save Payment"
+    },
+    "saleCard": {
+      "mobileLabel": "Mobile",
+      "fillPerBagLabel": "Fill per Bag",
+      "totalBagsLabel": "Total Bags",
+      "rateLabel": "Rate",
+      "totalAmountLabel": "Total Amount",
+      "paymentPaidLabel": "Payment Done",
+      "paymentRemainingLabel": "Payment Left",
+      "recordPayment": "Record Payment",
+      "printReceipt": "Print Receipt"
+    },
+    "receipt": {
+      "sellerLabel": "Seller",
+      "buyerLabel": "Buyer",
+      "mobileLabel": "Mobile",
+      "shopLabel": "Shop",
+      "cropLabel": "Crop",
+      "fillPerBagLabel": "Fill per Bag",
+      "totalBagsLabel": "Total Bags/Items",
+      "rateLabel": "Rate per 40kg",
+      "totalWeightLabel": "Total Weight",
+      "totalAmountLabel": "Total Amount",
+      "thankYou": "Thank you for your business! Powered by AgriKeep."
+    }
+  },
+  "calculator": {
+    "page": {
+      "title": "Hisab Calculator",
+      "description": "Track your milk, cotton, tubewell, and labor hisab at a glance.",
+      "addHisab": "Add New Hisab",
+      "activeHisabs": "Active Hisabs ({{count}})",
+      "totalAmountLabel": "Total Amount",
+      "searchPlaceholder": "Search hisab...",
+      "noResults": "No hisab categories match your search"
+    },
+    "toast": {
+      "entryAdded": "Hisab entry added successfully!"
+    },
+    "empty": {
+      "title": "No Hisab Categories Found",
+      "description": "You haven't added any hisab categories yet. Add your first one to start tracking."
+    },
+    "card": {
+      "label": "Hisab Card:",
+      "typeLabel": "Type:",
+      "rateLabel": "Rate:",
+      "peopleLabel": "People:",
+      "totalQuantityLabel": "Total Quantity:",
+      "lastEntryLabel": "Last Entry:",
+      "daysAgo": "{{days}} days ago",
+      "totalAmount": "Total Amount",
+      "viewDetails": "View Details",
+      "editLabel": "Edit person",
+      "deleteLabel": "Delete person",
+      "editTypeLabel": "Edit hisab",
+      "deleteTypeLabel": "Delete hisab",
+      "deleteTypeBlocked": "Cannot delete a hisab category that has a non-zero balance"
+    },
+    "editPersonModal": {
+      "title": "Edit Person",
+      "submit": "Save Changes"
+    },
+    "deleteModal": {
+      "title": "Delete Person?",
+      "message": "This will permanently remove \"{{name}}\" and all their hisab entries. This cannot be undone.",
+      "confirm": "Delete Person"
+    },
+    "settleModal": {
+      "title": "Mark Payment as Done?",
+      "message": "This will permanently clear all of {{name}}'s hisab entries and reset the total to Rs. 0. This cannot be undone.",
+      "confirm": "Clear Hisab"
+    },
+    "people": {
+      "count": "{{count}} People",
+      "notFound": "Hisab category not found.",
+      "notFoundDescription": "This hisab category doesn't exist or may have been removed.",
+      "emptyTitle": "No People Found",
+      "empty": "No one added yet. Add the first person to start tracking.",
+      "addPerson": "Add Person",
+      "searchPlaceholder": "Search people...",
+      "noResults": "No people match your search"
+    },
+    "detail": {
+      "backToCalculator": "Back to Calculator",
+      "notFound": "Hisab record not found.",
+      "notFoundDescription": "This hisab record doesn't exist or may have been removed.",
+      "typeLabel": "Hisab Type",
+      "rateLabel": "Rate",
+      "paymentDone": "Payment Done",
+      "paymentPaidLabel": "Payment Done",
+      "paymentRemainingLabel": "Payment Left",
+      "tableHeading": "Hisab Ledger",
+      "dateColumn": "Date",
+      "rateColumn": "Rate (Rs.)",
+      "totalColumn": "Total (Rs.)",
+      "grandTotal": "Grand Total",
+      "noEntriesTitle": "No Entries Yet",
+      "noEntriesDescription": "Add today's hisab to start this person's ledger."
+    },
+    "typeModal": {
+      "title": "Add Hisab",
+      "sectionLabel": "Hisab Category",
+      "nameLabel": "Hisab Name",
+      "namePlaceholder": "e.g. Diesel Hisab",
+      "nameRequired": "Hisab name is required",
+      "unitLabel": "Unit",
+      "unitPlaceholder": "e.g. Liters",
+      "unitRequired": "Unit is required",
+      "submit": "Add Hisab"
+    },
+    "editTypeModal": {
+      "title": "Edit Hisab",
+      "submit": "Save Changes"
+    },
+    "deleteTypeModal": {
+      "title": "Delete Hisab?",
+      "message": "This will permanently remove \"{{name}}\" and all its people. This cannot be undone.",
+      "confirm": "Delete Hisab"
+    },
+    "personModal": {
+      "title": "Add Person to {{type}}",
+      "sectionLabel": "Person Details",
+      "nameLabel": "Person Name",
+      "namePlaceholder": "e.g. Ali Hassan",
+      "nameRequired": "Person name is required",
+      "rateLabel": "Rate per {{unit}} (Rs.)",
+      "ratePlaceholder": "e.g. 180",
+      "rateRequired": "Rate is required",
+      "quantityLabel": "Today's {{unit}}",
+      "quantityPlaceholder": "e.g. 20",
+      "quantityRequired": "Quantity is required",
+      "dateLabel": "Entry Date",
+      "dateRequired": "Entry date is required",
+      "submit": "Add Person",
+      "cycleLengthLabel": "Billing Cycle (days) — optional",
+      "cycleLengthPlaceholder": "e.g. 7, 15, or 30",
+      "cycleLengthHint": "When set, this hisab automatically starts a new cycle every N days — any unpaid balance is kept as a separate record instead of being deleted.",
+      "cycleLengthInvalid": "Enter a cycle length between 1 and 365 days"
+    },
+    "entryModal": {
+      "addButton": "Add Today's Hisab",
+      "title": "Add Today's Hisab — {{name}}",
+      "dateLabel": "Date",
+      "quantityLabel": "Today's {{unit}}",
+      "quantityPlaceholder": "e.g. 20",
+      "quantityRequired": "Please enter today's quantity",
+      "totalLabel": "Today's Total",
+      "submit": "Save Entry"
+    },
+    "paymentModal": {
+      "addButton": "Record Payment",
+      "title": "Record Payment — {{name}}",
+      "remainingLabel": "Payment Left",
+      "amountLabel": "Amount Received (Rs.)",
+      "amountPlaceholder": "e.g. 3000",
+      "amountRequired": "Please enter a payment amount",
+      "amountTooHigh": "Amount cannot be more than what's left to pay",
+      "submit": "Save Payment"
+    },
+    "cycles": {
+      "statusTitle": "{{days}}-day billing cycle",
+      "endsOn": "Current cycle ends on {{date}}",
+      "historyTitle": "Previous Cycles",
+      "totalLabel": "Total",
+      "paidLabel": "Paid",
+      "paymentModalTitle": "Pay Previous Cycle — {{date}}"
+    }
+  },
+  "guide": {
+    "page": {
+      "title": "Farming & App Guide",
+      "description": "Practical tips to grow better crops and get the most out of AgriKeep.",
+      "searchPlaceholder": "Search guide...",
+      "noResults": "No guides match your search"
+    },
+    "category": {
+      "app": "App Guide",
+      "farming": "Farming Tip"
+    },
+    "section": {
+      "title": "Farming & App Guide",
+      "viewMore": "View More Guides"
+    },
+    "card": {
+      "readMore": "Read More"
+    },
+    "detail": {
+      "backToGuide": "Back to Guide",
+      "notFound": "Guide not found."
+    },
+    "items": {
+      "gettingStarted": {
+        "title": "Getting Started with AgriKeep",
+        "description": "Set your farm location, check the weather snapshot, and explore live mandi rates right from your home screen.",
+        "paragraphs": [
+          "Your home screen is your farm's daily dashboard. The moment you open AgriKeep, you'll see a personal greeting, today's weather snapshot, and live mandi rates for major crops — all pulled together so you don't have to check separate apps.",
+          "The first thing worth doing is setting your farm's location, either from the location button on the home screen or from Settings > Profile & Account. This unlocks accurate, location-based weather so the tips you see actually match the conditions on your land.",
+          "From the home screen you can also jump straight into your crops, your hisab accounts, or the farming guide using the navigation bar. Everything in AgriKeep is built around getting you back to work as quickly as possible — fewer taps, more farming."
+        ]
+      },
+      "manageCrops": {
+        "title": "Manage Your Crops",
+        "description": "Add crops, log expenses, record sales, and monitor profitability from the Crop Management page.",
+        "paragraphs": [
+          "The Crops page is where you keep a running record of everything growing on your land. Tap \"Add Crop\" and fill in the crop name, field location, and an optional budget — it takes less than a minute per crop.",
+          "Each crop gets its own detail page showing a running total of expenses broken down by category (seed, fertilizer, pesticide, labour, water, and equipment), plus recorded sales, so you always know where your money is going.",
+          "Log expenses as they happen and record sales when you sell — your crop history stays accurate for next season's planning."
+        ]
+      },
+      "trackHisab": {
+        "title": "Track Your Hisab",
+        "description": "Use the Hisab Calculator to keep milk, cotton pickup, tubewell, and labor accounts organized in one place.",
+        "paragraphs": [
+          "Hisab Calculator replaces the paper ledger most farms still use to track what's owed to milkmen, cotton pickers, tubewell operators, and daily labour. Categories like Milk Hisab or Tubewell Hisab group together everyone paid on the same basis.",
+          "Inside a category, every person has their own account with a fixed rate and unit — Rs. per liter for milk, per kg for cotton, per hour for tubewell and labour. You can add a brand new category any time, for anything from diesel to fertilizer purchases.",
+          "Each day, open a person's page and tap \"Add Today's Hisab\" to log that day's quantity — the total is calculated for you automatically, and the full ledger table is always there to review or settle up against."
+        ]
+      },
+      "wheatGuide": {
+        "title": "Wheat Growing Guide",
+        "description": "Sow in November–December, irrigate at the crown-root and tillering stages, and watch for yellowing leaves as a nitrogen cue.",
+        "paragraphs": [
+          "Wheat sown between mid-November and mid-December generally gives the best yields in Punjab and Sindh — sowing too late shortens the grain-filling period and cuts into your final harvest.",
+          "The two most critical irrigations are at the crown-root initiation stage (about 20–25 days after sowing) and at tillering — skipping either one is one of the most common causes of a disappointing yield.",
+          "Split your nitrogen fertilizer into two or three doses rather than applying it all at once. If lower leaves start yellowing during vegetative growth, that's usually a sign it's time for the next nitrogen top-up.",
+          "Watch for a golden colour and hardening grain as harvest approaches — most varieties are ready around 120–150 days after sowing, depending on the variety and local climate."
+        ]
+      },
+      "cottonGuide": {
+        "title": "Cotton Cultivation Tips",
+        "description": "Maintain proper row spacing, scout weekly for pink bollworm, and pick cotton in the early morning to preserve fiber quality.",
+        "paragraphs": [
+          "Give cotton plants room to grow — a row spacing of about 75 cm and plant-to-plant spacing of 30 cm strikes a good balance between yield per acre and airflow that reduces disease pressure.",
+          "Pink bollworm is the single biggest threat to a cotton crop in most seasons. Scout your field weekly from the squaring stage onward, checking flowers and young bolls for entry holes, and act early if you spot signs of infestation.",
+          "Pick cotton in the early morning while humidity is still slightly higher — it reduces fibre breakage and keeps trash content low, which directly affects the price you're offered at the mandi.",
+          "Store picked cotton in a dry, ventilated place before selling. Damp storage is one of the fastest ways to lose quality and money on an otherwise good harvest."
+        ]
+      },
+      "irrigationGuide": {
+        "title": "Smart Irrigation & Tubewell Use",
+        "description": "Water early morning or evening to cut evaporation loss, and check soil moisture before running the tubewell to save fuel.",
+        "paragraphs": [
+          "Irrigating early in the morning or in the evening — rather than in the heat of the afternoon — can cut water loss to evaporation significantly, meaning less tubewell time for the same result at the root zone.",
+          "Before switching the tubewell on, do a quick soil check: squeeze a handful of soil from a few inches down. If it holds together, the crop likely doesn't need water yet. This simple habit alone can save several hours of diesel or electricity a week.",
+          "Match your irrigation schedule to the crop's actual growth stage rather than a fixed calendar — young seedlings and flowering/grain-filling stages generally need more consistent moisture than the vegetative stage in between.",
+          "If you're tracking tubewell hours and cost, log them in the Hisab Calculator's Tubewell category — over a season it gives you a clear picture of your real water cost per crop."
+        ]
+      }
+    }
+  },
+  "animals": {
+    "page": {
+      "title": "Manage Animals",
+      "description": "Track your livestock and how you manage their records.",
+      "addAnimal": "Add Animal",
+      "totalAnimals": "Total Animals ({{count}})",
+      "searchPlaceholder": "Search animals...",
+      "noResults": "No animals match your search"
+    },
+    "toast": {
+      "created": "Animal added successfully!"
+    },
+    "empty": {
+      "title": "No Animals Added",
+      "description": "You haven't added any animals yet. Add your first animal to start tracking."
+    },
+    "card": {
+      "label": "Animal Card:",
+      "typeLabel": "Type:",
+      "breedingLabel": "Breeding:",
+      "notSet": "Not set",
+      "addedLabel": "Added:",
+      "daysAgo": "{{days}} days ago",
+      "viewDetails": "View Details",
+      "editLabel": "Edit animal",
+      "deleteLabel": "Delete animal"
+    },
+    "types": {
+      "cow": "Cow",
+      "buffalo": "Buffalo",
+      "goat": "Goat",
+      "sheep": "Sheep",
+      "horse": "Horse",
+      "donkey": "Donkey",
+      "hen": "Hen",
+      "other": "Other"
+    },
+    "modal": {
+      "title": "Add Animal",
+      "sectionLabel": "Animal Details",
+      "nameLabel": "Animal Name",
+      "namePlaceholder": "e.g. Bijli",
+      "nameRequired": "Animal name is required",
+      "typeLabel": "Type of Animal",
+      "typePlaceholder": "Select a type",
+      "typeRequired": "Please select an animal type",
+      "submit": "Add Animal"
+    },
+    "editModal": {
+      "title": "Edit Animal",
+      "submit": "Save Changes"
+    },
+    "deleteModal": {
+      "title": "Delete Animal?",
+      "message": "This will permanently delete \"{{name}}\". This cannot be undone.",
+      "confirm": "Delete Animal"
+    },
+    "detail": {
+      "pageTitle": "{{name}} Animal",
+      "backToAnimals": "Back to Animals",
+      "notFound": "Animal not found.",
+      "notFoundDescription": "This animal doesn't exist or may have been removed.",
+      "navDashboard": "Dashboard",
+      "navExpenses": "View All Expenses",
+      "navBreeding": "Manage Breeding",
+      "navigationLabel": "Animal navigation",
+      "openNavigation": "Open navigation",
+      "closeNavigation": "Close navigation",
+      "dashboardDescription": "A quick overview of this animal's expenses and breeding timeline.",
+      "summaryTotalExpenses": "Total Expenses",
+      "summaryBreedingDate": "Breeding Date",
+      "summaryExpectedDelivery": "Expected Delivery",
+      "expenseCategories": "Expense Categories",
+      "expenseCount_one": "{{count}} recorded expense",
+      "expenseCount_other": "{{count}} recorded expenses",
+      "expensesEmpty": "No expenses recorded yet.",
+      "setDatePrompt": "Set breeding date",
+      "updateDatePrompt": "Update breeding date",
+      "breedingDateHint": "Expected delivery is calculated automatically.",
+      "dueIn_one": "In {{count}} day",
+      "dueIn_other": "In {{count}} days",
+      "dueToday": "Due today",
+      "overdue_one": "{{count}} day overdue",
+      "overdue_other": "{{count}} days overdue",
+      "noExpectedDate": "Set a breeding date to calculate expected delivery.",
+      "allExpenses": "All Animal Expenses",
+      "expensesDescription": "Every expense recorded for this animal.",
+      "breedingDescription": "Manage this animal's breeding date and expected delivery.",
+      "viewAll": "View all"
+    },
+    "dates": {
+      "cardTitle": "Breeding & Delivery",
+      "breedingDateLabel": "Breeding Date",
+      "expectedDeliveryLabel": "Expected Delivery Date",
+      "notAvailable": "Not available for this animal type",
+      "emptyTitle": "No breeding date recorded yet",
+      "emptyDescription": "Add the breeding date to calculate the expected delivery date automatically.",
+      "addButton": "Set Breeding Date",
+      "updateButton": "Update Breeding Date"
+    },
+    "breedingModal": {
+      "title": "Set Breeding Date",
+      "dateLabel": "Breeding Date",
+      "dateRequired": "Please select a breeding date",
+      "submit": "Save Date",
+      "clearButton": "Clear Breeding Date",
+      "clearTitle": "Clear Breeding Date?",
+      "clearMessage": "This will remove the breeding date and expected delivery for {{name}}.",
+      "clearConfirm": "Clear Date",
+      "clearedToast": "Breeding date cleared"
+    },
+    "expenseModal": {
+      "addButton": "Add Expense",
+      "title": "Add Expense",
+      "dateLabel": "Date",
+      "categoryLabel": "Category",
+      "amountLabel": "Amount (Rs.)",
+      "amountPlaceholder": "e.g. 2000",
+      "amountRequired": "Please enter an amount",
+      "submit": "Add Expense"
+    }
+  },
+  "feedback": {
+    "page": {
+      "title": "Feedback Form"
+    },
+    "toast": {
+      "submitted": "Feedback submitted successfully!"
+    },
+    "intro": {
+      "headingLine1": "Your Feedback",
+      "headingLine2": "Helps Us Grow",
+      "description": "We value your feedback! It helps us improve AgriKeep and make it more useful for farmers like you.",
+      "benefits": {
+        "experience": {
+          "title": "Better Experience",
+          "description": "Your suggestions help us create a better experience for you."
+        },
+        "issues": {
+          "title": "Solve Issues Faster",
+          "description": "Report problems and help us fix them quickly."
+        },
+        "farmer": {
+          "title": "Farmer Focused",
+          "description": "We build features that matter most to you."
+        }
+      }
+    },
+    "steps": {
+      "personal": "Personal Info",
+      "query": "Query Details",
+      "review": "Review & Submit"
+    },
+    "actions": {
+      "next": "Next",
+      "back": "Back",
+      "submit": "Submit"
+    },
+    "personal": {
+      "heading": "Personal Information",
+      "nameLabel": "Full Name",
+      "namePlaceholder": "Enter your full name",
+      "phoneLabel": "Phone Number",
+      "phonePlaceholder": "03XXXXXXXXX",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "you@example.com"
+    },
+    "query": {
+      "heading": "Query Details",
+      "subjectLabel": "Query Subject",
+      "subjectPlaceholder": "e.g. Unable to add a new crop",
+      "descriptionLabel": "Query Description",
+      "descriptionPlaceholder": "Describe the issue you're facing in detail",
+      "wordCount": "{{count}}/{{max}} words",
+      "imageLabel": "Upload Image",
+      "imageUploadHint": "Click to upload a photo of the issue (JPG, PNG, or WEBP)",
+      "imageRequired": "Please upload an image of the issue",
+      "imageInvalidType": "Only JPG, PNG, or WEBP images are allowed",
+      "imageTooLarge": "Image must be smaller than 2MB"
+    },
+    "review": {
+      "heading": "Review Your Query",
+      "notice": "Please review your information before submitting. You can go back to make changes."
+    },
+    "success": {
+      "title": "Thank You!",
+      "description": "Your feedback has been recorded. Our team will get back to you soon.",
+      "resetCta": "Submit Another Response"
+    }
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "heading": "Page Not Found",
+    "description": "The page you're looking for doesn't exist or has been moved.",
+    "backHome": "Back to Home"
+  },
+  "cities": {
+    "karachi": "Karachi",
+    "lahore": "Lahore",
+    "islamabad": "Islamabad",
+    "rawalpindi": "Rawalpindi",
+    "faisalabad": "Faisalabad",
+    "multan": "Multan",
+    "peshawar": "Peshawar",
+    "quetta": "Quetta",
+    "sialkot": "Sialkot",
+    "gujranwala": "Gujranwala",
+    "hyderabad": "Hyderabad",
+    "sargodha": "Sargodha",
+    "bahawalpur": "Bahawalpur",
+    "sukkur": "Sukkur",
+    "larkana": "Larkana",
+    "sheikhupura": "Sheikhupura",
+    "mardan": "Mardan",
+    "abbottabad": "Abbottabad",
+    "sahiwal": "Sahiwal",
+    "gujrat": "Gujrat"
+  },
+  "productShop": {
+    "title": "Product Shop",
+    "viewAll": "View All Products",
+    "searchPlaceholder": "Search products...",
+    "sortBy": "Sort by",
+    "sort": {
+      "newest": "Newest First",
+      "priceLow": "Price: Low to High",
+      "priceHigh": "Price: High to Low",
+      "name": "Name A-Z"
+    },
+    "noProducts": "No products available yet",
+    "noProductsDesc": "Products from local shops will appear here when available.",
+    "noResults": "No matching products found",
+    "noResultsDesc": "Try adjusting your search or filters.",
+    "loadingMore": "Loading more products...",
+    "retry": "Retry",
+    "viewDetails": "View Details",
+    "viewShop": "View Shop",
+    "discountBadge": "OFF",
+    "soldBy": "Sold by"
+  },
+  "productDetail": {
+    "notFound": "Product Not Found",
+    "notFoundDesc": "This product doesn't exist or may have been removed.",
+    "backToShop": "Back to Product Shop",
+    "description": "Description",
+    "noDescription": "No description available for this product.",
+    "category": "Category",
+    "inStock": "In Stock ({{count}} available)",
+    "outOfStock": "Out of Stock",
+    "share": "Share",
+    "shareFailed": "Failed to share product",
+    "linkCopied": "Link copied to clipboard",
+    "addToWishlist": "Add to Wishlist",
+    "shopInfo": "Shop Information"
+  },
+  "shopDetail": {
+    "title": "Shop Details",
+    "notFound": "Shop Not Found",
+    "notFoundDesc": "This shop doesn't exist or may have been removed.",
+    "backToShop": "Back to Product Shop",
+    "verified": "Verified",
+    "contactInfo": "Contact Information",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "openingHours": "Opening Hours",
+    "about": "About This Shop",
+    "products": "Products ({{count}})",
+    "viewAllProducts": "View All Products",
+    "soldBy": "Sold by"
+  },
+  "ads": {
+    "create": {
+      "title": "Create a New Ad",
+      "sectionLabel": "Ad Details",
+      "nameLabel": "Item Name",
+      "namePlaceholder": "e.g. Cow, Tractor, Plough",
+      "nameRequired": "Item name is required",
+      "typeLabel": "Item Type",
+      "typePlaceholder": "Select type",
+      "typeRequired": "Please select a type",
+      "specsLabel": "Specifications / Details",
+      "specsPlaceholder": "Enter product specifications or detailed description...",
+      "priceLabel": "Item Price",
+      "pricePlaceholder": "e.g. 50000",
+      "priceRequired": "Please enter the item price",
+      "priceMin": "Price cannot be negative",
+      "imageLabel": "Ad Image",
+      "imagePlaceholder": "Click to upload an image (JPG, PNG or WEBP)",
+      "imageRequired": "Ad image is required.",
+      "imageType": "Please upload a valid image file.",
+      "removeImage": "Remove image",
+      "durationLabel": "Ad Duration (days)",
+      "durationPlaceholder": "e.g. 3",
+      "durationRequired": "Please enter the ad duration",
+      "durationMin": "Duration must be at least 1 day",
+      "durationMax": "Duration cannot exceed 30 days",
+      "durationInteger": "Duration must be a whole number",
+      "durationHint": "Minimum 1 day, maximum 30 days.",
+      "feeLabel": "Advertisement Fee",
+      "feeNote": "Rs. 100 per day.",
+      "paymentTitle": "Payment Instructions",
+      "paymentInstructions": "Please pay your advertisement fee through JazzCash to 03211959032.",
+      "paymentConfirm": "I have paid the advertisement fee.",
+      "paymentRequired": "Please confirm that you have paid the advertisement fee.",
+      "submitCreate": "Create Ad",
+      "locationLabel": "Your ad will be shown to all farmers in the app.",
+      "createAd": "Create Ad",
+      "createdPending": "Ad created successfully. Pay the fee to publish it."
+    },
+    "fee": {
+      "title": "Listing Fee",
+      "desc": "Pay {{amount}} to publish your ad so other farmers can see it.",
+      "payButton": "Pay Rs. 100 & Publish",
+      "note": "This is a dummy fee for testing purposes."
+    },
+    "listing": {
+      "title": "Buy/Sell Ads",
+      "createAd": "Create Ad",
+      "noAds": "No ads yet",
+      "noAdsDesc": "Be the first to create an ad for other farmers.",
+      "createFirstAd": "Create Your First Ad",
+      "fee": "Fee",
+      "price": "Price",
+      "viewDetails": "View Details"
+    },
+    "detail": {
+      "title": "Ad Details",
+      "notFound": "Ad not found",
+      "notFoundDesc": "This ad may have been removed or is not active.",
+      "backToAds": "Back to Ads",
+      "fee": "Fee",
+      "price": "Price",
+      "specs": "Specifications",
+      "seller": "Seller",
+      "unknownSeller": "Unknown Seller",
+      "locationNotSet": "Location not set",
+      "contact": "Contact",
+      "contactSeller": "Message Seller",
+      "yourAd": "This is your ad.",
+      "viewMyAds": "View My Ads",
+      "startingChat": "Starting chat...",
+      "status": {
+        "pending_payment": "Pending Payment",
+        "active": "Active",
+        "sold": "Sold",
+        "expired": "Expired"
+      }
+    },
+    "myAds": {
+      "title": "My Ads",
+      "subtitle": "Manage your posted ads",
+      "noAds": "You haven't posted any ads yet",
+      "noAdsDesc": "Create an ad to sell animals, tractors or equipment.",
+      "createAd": "Create Ad",
+      "fee": "Fee",
+      "price": "Price",
+      "payActivate": "Pay & Activate",
+      "markSold": "Mark Sold",
+      "viewDetails": "View Details",
+      "delete": "Delete ad",
+      "deleteConfirmTitle": "Delete Ad",
+      "deleteConfirmMessage": "Are you sure you want to delete this ad? This cannot be undone.",
+      "deleteConfirm": "Delete",
+      "expiresOn": "Expires on {{date}}",
+      "daysLeft_one": "{{count}} day left",
+      "daysLeft_other": "{{count}} days left",
+      "created": "Ad created successfully",
+      "updated": "Ad updated successfully",
+      "deleted": "Ad deleted successfully",
+      "activated": "Ad published successfully"
+    },
+    "paid": {
+      "title": "Payment Successful",
+      "desc": "Your ad is now live and visible to all farmers.",
+      "viewAds": "View Ads"
+    },
+    "type": {
+      "animal": "Animal",
+      "tractor": "Tractor / Vehicle",
+      "equipment": "Equipment",
+      "other": "Other"
+    },
+    "error": {
+      "imageType": "Please upload a valid image file."
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "subtitle": "Chat with other farmers about their ads.",
+    "openInbox": "Open messages",
+    "noConversations": "No conversations yet",
+    "noConversationsDesc": "Message a seller from any ad to start a conversation.",
+    "browseAds": "Browse Ads",
+    "backToInbox": "Back to Messages",
+    "farmer": "Farmer",
+    "aboutAd": "About: {{name}}",
+    "startConversation": "Start the conversation",
+    "selectConversation": "Select a conversation",
+    "selectConversationDesc": "Choose a farmer from the list to open your chat.",
+    "loading": "Loading messages...",
+    "error": "Could not load messages"
+  },
+  "chat": {
+    "title": "Chat",
+    "withSeller": "With Seller",
+    "back": "Back",
+    "loading": "Loading chat...",
+    "noMessages": "No messages yet. Start the conversation!",
+    "seller": "Seller",
+    "typeMessage": "Type a message...",
+    "send": "Send",
+    "voiceMessage": "Voice message",
+    "photo": "Photo",
+    "recording": "Recording voice message",
+    "cancelRecording": "Cancel recording",
+    "sendVoice": "Send voice message",
+    "recordVoice": "Record voice message",
+    "playVoice": "Play voice message",
+    "attachImage": "Attach image",
+    "emoji": "Add emoji",
+    "voiceUnsupported": "Voice recording is not supported in this browser.",
+    "voiceFailed": "Could not record audio. Please try again.",
+    "voiceEmpty": "The recording was too short. Please try again.",
+    "microphoneDenied": "Microphone access was denied. Please allow it and try again.",
+    "invalidImage": "Please upload a JPG, PNG or WEBP image.",
+    "imageTooLarge": "Image is too large. Please choose a file under 2 MB.",
+    "error": {
+      "title": "Chat Error",
+      "noAd": "No ad selected for this chat.",
+      "sendFailed": "Failed to send message.",
+      "notAuthenticated": "You must be logged in to chat.",
+      "back": "Go Back"
+    }
+  }
+}

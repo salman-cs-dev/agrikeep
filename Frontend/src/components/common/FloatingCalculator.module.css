@@ -1,0 +1,159 @@
+.fab {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(4.5rem + env(safe-area-inset-bottom) + 1rem);
+  z-index: 45;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: 0 6px 16px rgba(46, 125, 50, 0.4), 0 2px 6px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.fab:active {
+  transform: scale(0.94);
+}
+
+.fab:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .fab {
+    bottom: 1.5rem;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 20, 10, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal {
+  width: 100%;
+  max-width: 340px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.closeButton {
+  flex-shrink: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: none;
+  background: #f2f4ef;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.display {
+  background: rgba(27, 31, 26, 0.04);
+  border: 1px solid var(--color-card-border);
+  border-radius: 16px;
+  padding: 1rem 1.1rem;
+  min-height: 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  overflow: hidden;
+}
+
+.expression {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  min-height: 1.1rem;
+}
+
+.value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.1;
+  word-break: break-all;
+  text-align: right;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.key {
+  border: none;
+  border-radius: 14px;
+  background: rgba(27, 31, 26, 0.05);
+  color: var(--color-text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0.9rem 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.key:active {
+  transform: scale(0.95);
+}
+
+.keyOperator {
+  background: rgba(76, 175, 80, 0.12);
+  color: var(--color-primary-dark);
+}
+
+.keyActive {
+  background: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+.keyEquals {
+  background: var(--color-primary-dark);
+  color: #ffffff;
+}
+
+.keyClear {
+  background: rgba(198, 40, 40, 0.1);
+  color: #c62828;
+}
+
+.keyZero {
+  grid-column: span 2;
+}

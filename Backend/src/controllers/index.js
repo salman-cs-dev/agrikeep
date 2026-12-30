@@ -1,0 +1,16 @@
+module.exports = {
+  authController: require("./auth.controller"),
+  conversationController: require("./conversation.controller"),
+  userController: require("./user.controller"),
+  cropsController: require("./crops.controller"),
+  animalController: require("./animal.controller"),
+  adsController: require("./ads.controller"),
+  mandiController: require("./mandi.controller"),
+  hisabController: require("./hisab.controller"),
+  feedbackController: require("./feedback.controller"),
+  weatherController: require("./weather.controller"),
+  notificationController: require("./notification.controller"),
+  productController: require("./product.controller"),
+  cartController: require("./cart.controller"),
+  orderController: require("./order.controller"),
+};

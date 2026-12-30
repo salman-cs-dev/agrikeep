@@ -1,0 +1,141 @@
+.header {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: linear-gradient(135deg, #2e7d32 0%, #12281a 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.brand {
+  display: none;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex: 1;
+  min-width: 0;
+  padding: 0.4rem 0.5rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  flex-shrink: 0;
+  padding-right: 0.25rem;
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+}
+
+.navIcon {
+  font-size: 1.3rem;
+}
+
+.navLabel {
+  display: none;
+}
+
+.navItemActive {
+  color: #ffffff;
+}
+
+@media (max-width: 767px) {
+  .nav {
+    padding: 0.4rem 0.2rem;
+  }
+
+  .navItem {
+    padding: 0.35rem 0.4rem;
+  }
+
+  .actions {
+    gap: 0;
+    padding-right: 0;
+  }
+}
+
+html[dir='rtl'] .actions {
+  padding-right: 0;
+  padding-left: 0.25rem;
+}
+
+@media (min-width: 768px) {
+  .header {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    z-index: 40;
+    padding: 0.75rem 2rem;
+    border-top: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+  }
+
+  .inner {
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .brandLogo {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+  }
+
+  .nav {
+    width: auto;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  .navItem {
+    flex-direction: row;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+  }
+
+  .navLabel {
+    display: inline;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .navItemActive {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
